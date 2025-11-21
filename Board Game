@@ -1,0 +1,103 @@
+import java.util.*;
+
+public class StoryGameWithLevels {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        String[] grammarQuestions = {
+            "I ___ happy. (am/are/is)", "You ___ late. (are/were/is)", "He ___ reading. (is/was/are)",
+            "She ___ running. (is/was/are)", "It ___ raining. (is/was/will)", "We ___ ready. (are/were/is)",
+            "They ___ playing. (are/were/is)", "My brother ___ tired. (is/was/will)", "The teacher ___ strict. (is/was/will)",
+            "The dog ___ barking. (is/was/will)", "The children ___ excited. (are/were/will)", "I ___ swim. (can/could/may)",
+            "You ___ listen. (should/shall/may)", "He ___ help. (will/would/could)", "She ___ come. (might/may/can)",
+            "It ___ sunny. (is/was/will)", "We ___ run fast. (can/could/may)", "They ___ attend. (will/would/could)",
+            "My friend ___ sick. (is/was/will)", "The cat ___ sleeping. (is/was/will)"
+        };
+        String[] grammarAnswers = {
+            "am","are","is","is","is","are","are","is","is","is",
+            "are","can","should","will","might","is","can","will","is","is"
+        };
+
+        String[][] schoolVocab = {
+            {"classroom","a room where teaching happens"},{"assignment","a task given to students"},
+            {"timetable","a schedule of classes"},{"uniform","a dress code worn by students"},
+            {"library","a place with books"},{"homework","work assigned to do at home"},
+            {"exam","a test to assess knowledge"},{"project","a task to complete with work"},
+            {"campus","school or college area"},{"friendship","bond between friends"}
+        };
+        String[][] adventureVocab = {
+            {"journey","travel from one place to another"},{"treasure","valuable hidden items"},
+            {"mountain","high land formation"},{"river","flowing body of water"},
+            {"map","representation of an area"},{"cave","natural underground space"},
+            {"forest","large area of trees"},{"danger","risk or threat"},
+            {"courage","ability to face fear"},{"island","land surrounded by water"}
+        };
+        String[][] comedyVocab = {
+            {"joke","something funny to make laugh"},{"confusion","state of being unclear"},
+            {"prank","trick played for fun"},{"accident","unexpected mishap"},
+            {"surprise","unexpected event"},{"laughter","sound of laughing"},
+            {"chaos","total disorder"},{"silly","funny in a foolish way"},
+            {"trouble","problem or difficulty"},{"misunderstanding","wrong interpretation"}
+        };
+
+        System.out.println("Choose your story type: School Life / Adventure / Comedy");
+        String theme = sc.nextLine().trim();
+        String[][] selectedVocab = schoolVocab;
+        if(theme.equalsIgnoreCase("Adventure")) selectedVocab = adventureVocab;
+        else if(theme.equalsIgnoreCase("Comedy")) selectedVocab = comedyVocab;
+
+        String[] story = new String[10];
+        int totalPoints = 0;
+        List<Integer> usedGrammar = new ArrayList<>();
+        List<Integer> usedVocab = new ArrayList<>();
+
+        String[] levels = {"Easy", "Medium", "Hard"};
+
+        int round = 0;
+        for(int l=0; l<levels.length; l++){
+            System.out.println("\n=== LEVEL " + levels[l] + " ===");
+            int roundsThisLevel = (l==0) ? 3 : (l==1) ? 3 : 4;
+            for(int r=0;r<roundsThisLevel;r++){
+                int gIndex;
+                while(true){
+                    gIndex = rand.nextInt(grammarQuestions.length);
+                    if(!usedGrammar.contains(gIndex)) break;
+                }
+                usedGrammar.add(gIndex);
+
+                while(true){
+                    System.out.println("Round "+(round+1)+": Grammar Question -> "+grammarQuestions[gIndex]);
+                    String ans = sc.nextLine().trim().toLowerCase();
+                    if(ans.equals(grammarAnswers[gIndex])){
+                        System.out.println("✅ Correct!");
+                        totalPoints += 1;
+                        break;
+                    } else System.out.println("❌ Wrong! Try again.");
+                }
+
+                int vIndex;
+                while(true){
+                    vIndex = rand.nextInt(selectedVocab.length);
+                    if(!usedVocab.contains(vIndex)) break;
+                }
+                usedVocab.add(vIndex);
+                System.out.println("Vocabulary: "+selectedVocab[vIndex][0]+" - "+selectedVocab[vIndex][1]);
+                System.out.println("Frame a sentence using this word:");
+                String sentence = sc.nextLine();
+                story[round]=sentence;
+                totalPoints += 1;
+                System.out.println("🎉 Nice! +1 point for creativity.\n");
+                round++;
+            }
+        }
+
+        System.out.println("\n=== YOUR STORY ===");
+        for(String s: story) System.out.println(s);
+        System.out.println("\nTotal Points: "+totalPoints+"/20");
+        if(totalPoints>=18) System.out.println("🏆 Story Master!");
+        else if(totalPoints>=14) System.out.println("🎖️ Great Storyteller!");
+        else if(totalPoints>=10) System.out.println("👍 Good Effort!");
+        else System.out.println("💡 Keep Practicing!");
+    }
+}
